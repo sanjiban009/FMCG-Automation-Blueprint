@@ -1,0 +1,14 @@
+Automation,Owner,Frequency,Data,Tooling,Effort,Impact (1-5),Status
+Weekly Sales MI pack,Commercial MI,Weekly,"Sell-in, DMS",Python + Excel/Power BI,S,5,Live (this notebook)
+BvA + PVM bridge,FP&A,Monthly,"GL, sales, budget",Python,S,5,Live (this notebook)
+Demand forecast + MAPE tracking,Demand Plan,Weekly,"Sales history, promos",Python,M,5,Live (this notebook)
+Replenishment / safety stock,Supply Chain,Daily,"Stock, forecast, LT",Python,M,4,Live (this notebook)
+Promo ROI post-evaluation,RGM,Per event,"Sales, trade spend",Python,M,5,Live (this notebook)
+Anomaly alerts to Teams/email,MI,Daily,"Sales, margin",Python + webhook,S,4,Live (alerts table)
+Distributor claims validation,Finance Ops,Weekly,"Claims, scheme master",Python rules + OCR,M,5,Next
+Primary vs secondary reconciliation,Sales Ops,Weekly,"SAP sell-in, DMS sell-out",Python + SQL,M,4,Next
+Rolling forecast (12-18 months),FP&A,Monthly,"Actuals, drivers",Python driver model,L,5,Next
+Working capital / DSO tracker,Treasury,Weekly,"AR ageing, inventory",Python + Power BI,S,4,Next
+Cost-to-serve by channel,FP&A,Quarterly,"Freight, discounts, sales",Python,L,4,Later
+Price-pack architecture analysis,RGM,Quarterly,"Price, pack, elasticity",Python regression,L,4,Later
+GenAI commentary auto-draft,FP&A / MI,With refresh,Outputs above,LLM API,S,5,Prompts ready
