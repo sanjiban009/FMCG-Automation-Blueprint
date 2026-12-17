@@ -1,0 +1,285 @@
+{
+  "company": {
+    "name": "Acme Consumer Products",
+    "region": "India",
+    "categories": "packaged foods, beverages, personal care, home care",
+    "revenue": "INR 500 Cr",
+    "erp": "SAP S/4HANA",
+    "distributors": 300,
+    "outlets": 80000,
+    "plants": 3,
+    "warehouses": 12,
+    "skus": 650,
+    "channels": "General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa"
+  },
+  "generated": "2026-12-17",
+  "use_case_prompts": [
+    {
+      "id": "DP-01",
+      "department": "Demand Planning & Forecasting",
+      "title": "AI Demand Forecasting (SKU x Depot x Week)",
+      "priority": "P2 - Strategic",
+      "prompt": "ROLE: You are a senior FMCG demand-planning data scientist.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Forecasts built in Excel from last year's sales; 35-50% error; frequent stock-outs and expiries.\n\nTASK: Design an end-to-end demand forecasting automation: data pipeline, feature list, model choice per SKU segment (fast/slow/new/seasonal), back-testing approach, override workflow and Python code skeleton for training and weekly scoring.\n\nINPUT DATA AVAILABLE: Primary & secondary sales, Promotion calendar, Price list history, Festival/holiday calendar, Weather data, Stock-out logs.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: 1) Architecture summary 2) Feature table 3) Model strategy by SKU segment 4) Python code skeleton 5) KPI dashboard spec 6) 16-week rollout plan."
+    },
+    {
+      "id": "DP-02",
+      "department": "Demand Planning & Forecasting",
+      "title": "Automated S&OP Pack",
+      "priority": "P1 - Quick win",
+      "prompt": "ROLE: You are an FMCG S&OP process lead.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Monthly S&OP deck takes analysts 5-6 days of copy-paste from 8 reports.\n\nTASK: Write the structure and automation logic for a monthly S&OP pack: sections, metrics, gap rules, and an executive summary template the AI fills each month.\n\nINPUT DATA AVAILABLE: Demand plan, Production capacity, Inventory, Budget / AOP.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Section list, metric definitions, exception rules, and a fill-in executive summary template."
+    },
+    {
+      "id": "PR-01",
+      "department": "Procurement & Sourcing",
+      "title": "Automated Purchase Requisition to PO",
+      "priority": "P1 - Quick win",
+      "prompt": "ROLE: You are an FMCG procurement automation architect.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Buyers manually create POs from MRP output; 2-3 day delay and keying errors.\n\nTASK: Design touchless PR-to-PO rules: eligibility criteria, tolerances, approval matrix, exception handling and audit trail.\n\nINPUT DATA AVAILABLE: MRP output, Rate contracts, Vendor master, Lead times.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Rule table, approval matrix, exception flow, and control checklist."
+    },
+    {
+      "id": "PR-02",
+      "department": "Procurement & Sourcing",
+      "title": "Commodity Price Intelligence",
+      "priority": "P2 - Strategic",
+      "prompt": "ROLE: You are a commodity cost analyst for an FMCG manufacturer.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Price moves in sugar, palm oil, wheat, PET and corrugate surprise the business.\n\nTASK: Build the weekly commodity brief: price trend for each key input, BOM-weighted cost impact by brand, risks, and suggested buying approach for procurement to review.\n\nINPUT DATA AVAILABLE: Commodity price feeds, BOM, Consumption plan, Open contracts.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Table of commodities with trend and impact, top 3 risks, and suggested actions for human review."
+    },
+    {
+      "id": "PR-03",
+      "department": "Procurement & Sourcing",
+      "title": "Supplier Risk & Performance Scorecard",
+      "priority": "P1 - Quick win",
+      "prompt": "ROLE: You are a supplier quality and risk manager.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Supplier issues found only after a line stops.\n\nTASK: Define a weighted supplier scorecard and risk-alert rules for raw and packaging material suppliers.\n\nINPUT DATA AVAILABLE: GRN data, QC results, PO history, News feeds.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Scorecard weights, rating bands, alert triggers, and monthly review template."
+    },
+    {
+      "id": "MF-01",
+      "department": "Manufacturing & Production",
+      "title": "Real-time OEE Monitoring",
+      "priority": "P2 - Strategic",
+      "prompt": "ROLE: You are a manufacturing excellence (TPM) engineer for FMCG packing lines.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: OEE calculated manually at shift end; losses not visible in time.\n\nTASK: Design a real-time OEE system for filling and packing lines: signals to capture, loss tree, reason codes, alert rules and dashboard layout.\n\nINPUT DATA AVAILABLE: PLC signals, Production orders, Shift roster, Reject counts.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Signal list, six-big-loss tree, reason code master, alert rules, dashboard wireframe."
+    },
+    {
+      "id": "MF-02",
+      "department": "Manufacturing & Production",
+      "title": "Predictive Maintenance",
+      "priority": "P3 - Later",
+      "prompt": "ROLE: You are a reliability engineer.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Breakdowns on critical machines cause lost production and overtime.\n\nTASK: Create a predictive maintenance plan for critical FMCG assets (mixers, fillers, wrappers, boilers, compressors): sensors, failure modes, models, and work-order triggers.\n\nINPUT DATA AVAILABLE: Sensor data, Maintenance history, Asset master.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Asset criticality table, sensor plan, model approach, alert-to-work-order workflow."
+    },
+    {
+      "id": "MF-03",
+      "department": "Manufacturing & Production",
+      "title": "Automated Production Scheduling",
+      "priority": "P2 - Strategic",
+      "prompt": "ROLE: You are an operations research specialist in FMCG production planning.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Schedulers spend hours juggling changeovers, allergens and material availability.\n\nTASK: Formulate the production scheduling problem with constraints (allergen sequence, changeover, shelf life, capacity) and give a Python OR-Tools model.\n\nINPUT DATA AVAILABLE: Demand plan, Changeover matrix, Line capacity, Material stock.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Mathematical formulation, constraint list, Python model, and planner review steps."
+    },
+    {
+      "id": "QA-01",
+      "department": "Quality & Food Safety",
+      "title": "Computer-Vision Inline Inspection",
+      "priority": "P2 - Strategic",
+      "prompt": "ROLE: You are a machine-vision quality engineer.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Manual visual checks miss label, seal, fill-level and print defects.\n\nTASK: Specify a vision inspection system for FMCG packs: defect types, camera placement, image dataset plan, model choice, accept/reject logic.\n\nINPUT DATA AVAILABLE: Product images, Defect catalogue, Batch data.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Defect matrix, hardware spec, dataset plan, model pipeline, validation protocol."
+    },
+    {
+      "id": "QA-02",
+      "department": "Quality & Food Safety",
+      "title": "Digital Batch Records & CoA Automation",
+      "priority": "P1 - Quick win",
+      "prompt": "ROLE: You are a QA head in a food/FMCG plant.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Paper batch records and manual Certificates of Analysis slow release and audits.\n\nTASK: Design a digital batch record and CoA automation with spec checks, deviation workflow and audit trail.\n\nINPUT DATA AVAILABLE: QC specifications, Test results, Batch master.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Data fields, spec rule table, deviation workflow, CoA template."
+    },
+    {
+      "id": "QA-03",
+      "department": "Quality & Food Safety",
+      "title": "Complaint Analytics & Recall Readiness",
+      "priority": "P1 - Quick win",
+      "prompt": "ROLE: You are a consumer-complaint and recall manager.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Consumer complaints sit in emails; recall traceability takes days.\n\nTASK: Create a complaint taxonomy, severity rules, CAPA triggers, and a mock-recall procedure.\n\nINPUT DATA AVAILABLE: Complaints, Batch genealogy, Dispatch records.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Taxonomy table, severity matrix, escalation flow, recall checklist."
+    },
+    {
+      "id": "WH-01",
+      "department": "Inventory & Warehouse",
+      "title": "Auto Replenishment for Depots",
+      "priority": "P1 - Quick win",
+      "prompt": "ROLE: You are a distribution requirements planning expert.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Depot stock transfers planned by phone and Excel; some depots overstocked, others empty.\n\nTASK: Design depot replenishment logic: safety stock formula, reorder point, truck-load building and exception rules.\n\nINPUT DATA AVAILABLE: Forecast, Stock on hand, In-transit, Lead times, Truck capacities.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Formulas, worked example, Python pseudocode, exception list."
+    },
+    {
+      "id": "WH-02",
+      "department": "Inventory & Warehouse",
+      "title": "Near-Expiry Stock Alerts & Liquidation",
+      "priority": "P1 - Quick win",
+      "prompt": "ROLE: You are an inventory health controller.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Expired stock write-offs of 1-2% of sales.\n\nTASK: Create rules for near-expiry detection and a liquidation decision tree with responsible owners.\n\nINPUT DATA AVAILABLE: Batch stock, Shelf life, Sales velocity.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Rule table, decision tree, alert message template, weekly report format."
+    },
+    {
+      "id": "WH-03",
+      "department": "Inventory & Warehouse",
+      "title": "Warehouse Automation (WMS + Scanning)",
+      "priority": "P2 - Strategic",
+      "prompt": "ROLE: You are a warehouse operations consultant.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Manual picking errors and slow dispatch.\n\nTASK: Plan a WMS and scanning rollout for an FMCG depot including slotting logic and pick-path rules.\n\nINPUT DATA AVAILABLE: Item master, Bin master, Orders.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Process maps, slotting rules, hardware list, rollout phases."
+    },
+    {
+      "id": "LG-01",
+      "department": "Logistics & Distribution",
+      "title": "Route & Load Optimisation",
+      "priority": "P1 - Quick win",
+      "prompt": "ROLE: You are a logistics optimisation expert.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Routes planned from experience; trucks half-full.\n\nTASK: Build a vehicle routing model with capacity and time windows for FMCG secondary distribution and give Python OR-Tools code.\n\nINPUT DATA AVAILABLE: Orders, Customer locations, Fleet, Time windows.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Model description, Python code, output trip-sheet format, KPIs."
+    },
+    {
+      "id": "LG-02",
+      "department": "Logistics & Distribution",
+      "title": "Freight Invoice Audit",
+      "priority": "P1 - Quick win",
+      "prompt": "ROLE: You are a logistics finance auditor.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Transporter bills checked manually; overbilling leaks 2-4%.\n\nTASK: Design freight bill audit rules and a variance report for transporter invoices.\n\nINPUT DATA AVAILABLE: Freight invoices, Rate cards, Trip data, POD.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Matching rules, tolerance table, variance report columns, dispute email template."
+    },
+    {
+      "id": "LG-03",
+      "department": "Logistics & Distribution",
+      "title": "Shipment Tracking & ePOD",
+      "priority": "P1 - Quick win",
+      "prompt": "ROLE: You are a transport control-tower designer.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Customers call to ask where orders are; POD paper lost, delaying collections.\n\nTASK: Define tracking events, ETA alerts, ePOD flow and exception escalation.\n\nINPUT DATA AVAILABLE: GPS feeds, Orders, Customer contacts.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Event list, alert templates, ePOD data fields, escalation matrix."
+    },
+    {
+      "id": "SL-01",
+      "department": "Sales & Distributor Management",
+      "title": "AI Suggested Order for Retailers",
+      "priority": "P1 - Quick win",
+      "prompt": "ROLE: You are a retail sales analytics expert for General Trade.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Salesmen take orders from memory; must-sell SKUs missed.\n\nTASK: Design a suggested-order engine: features, recommendation logic, must-sell rules, and how it shows in the salesman app.\n\nINPUT DATA AVAILABLE: Outlet sales history, Outlet master, Focus SKU list, Schemes.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Logic description, feature list, Python pseudocode, app screen spec, A/B test plan."
+    },
+    {
+      "id": "SL-02",
+      "department": "Sales & Distributor Management",
+      "title": "Distributor Claims Automation",
+      "priority": "P1 - Quick win",
+      "prompt": "ROLE: You are a sales finance controller.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Scheme/damage claims settled in 60-90 days; disputes hurt distributor ROI.\n\nTASK: Create claim validation rules for scheme, damage, display and price-drop claims.\n\nINPUT DATA AVAILABLE: Scheme master, Secondary invoices, Claims.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Claim types, validation rules, evidence required, approval matrix."
+    },
+    {
+      "id": "SL-03",
+      "department": "Sales & Distributor Management",
+      "title": "Daily Sales Performance Digest",
+      "priority": "P1 - Quick win",
+      "prompt": "ROLE: You are a regional sales manager coach.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Managers wait for month-end MIS; no daily coaching.\n\nTASK: Write the daily digest template: KPIs to show, exception rules, and AI coaching tips logic.\n\nINPUT DATA AVAILABLE: Secondary sales, Targets, Beat plans.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Message template with placeholders, exception rules, 10 example coaching tips."
+    },
+    {
+      "id": "SL-04",
+      "department": "Sales & Distributor Management",
+      "title": "Retail Execution with Image Recognition",
+      "priority": "P2 - Strategic",
+      "prompt": "ROLE: You are a retail execution (perfect store) lead.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Shelf share, planogram and visibility checked manually and unreliably.\n\nTASK: Define a perfect-store scorecard using image recognition: KPIs, weights, thresholds and incentive link.\n\nINPUT DATA AVAILABLE: Shelf images, Planograms, SKU image library.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Scorecard, KPI definitions, photo guidelines, incentive slabs."
+    },
+    {
+      "id": "MK-01",
+      "department": "Marketing & Trade Promotions",
+      "title": "Trade Promotion Optimisation (TPO)",
+      "priority": "P2 - Strategic",
+      "prompt": "ROLE: You are a revenue growth management (RGM) analyst.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: 10-20% of revenue spent on trade promotions with little ROI evidence.\n\nTASK: Build a promotion post-evaluation and simulation method: baseline, uplift, cannibalisation, ROI formula.\n\nINPUT DATA AVAILABLE: Promotion calendar, Sales, Trade spend, Pricing.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Methodology, formulas, Python approach, promotion ranking table template."
+    },
+    {
+      "id": "MK-02",
+      "department": "Marketing & Trade Promotions",
+      "title": "AI Content Factory",
+      "priority": "P1 - Quick win",
+      "prompt": "ROLE: You are a brand copywriter for FMCG products.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Agencies take weeks for product copy, social posts and e-com listings.\n\nTASK: Create product listing content and 5 social posts per SKU within brand voice and approved claims only.\n\nINPUT DATA AVAILABLE: Brand guidelines, Product specs, Approved claims.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Title, bullets, description, keywords, 5 social posts, list of claims used."
+    },
+    {
+      "id": "MK-03",
+      "department": "Marketing & Trade Promotions",
+      "title": "Social Listening & Consumer Insights",
+      "priority": "P1 - Quick win",
+      "prompt": "ROLE: You are a consumer insights manager.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Consumer sentiment checked only through yearly surveys.\n\nTASK: Analyse consumer reviews: extract themes, sentiment by attribute (taste, pack, price) and actions.\n\nINPUT DATA AVAILABLE: Reviews, Social mentions, Ratings.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Theme table with sentiment, top 5 issues, top 5 praises, recommended actions."
+    },
+    {
+      "id": "EC-01",
+      "department": "E-commerce & Modern Trade",
+      "title": "Digital Shelf Monitoring",
+      "priority": "P1 - Quick win",
+      "prompt": "ROLE: You are an e-commerce key account manager.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Out-of-stock, wrong price and poor search rank on marketplaces go unnoticed.\n\nTASK: Define digital shelf KPIs, alert rules and weekly scorecard for marketplaces and quick commerce.\n\nINPUT DATA AVAILABLE: Marketplace data, Target price list, Content master.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: KPI list, alert thresholds, scorecard layout, action playbook."
+    },
+    {
+      "id": "EC-02",
+      "department": "E-commerce & Modern Trade",
+      "title": "PO & Invoice Automation for Modern Trade",
+      "priority": "P1 - Quick win",
+      "prompt": "ROLE: You are an order-to-cash automation specialist.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Key account POs arrive as PDFs/emails and are keyed manually.\n\nTASK: Design an automated PO-to-invoice flow for modern trade customers with validations and exception handling.\n\nINPUT DATA AVAILABLE: POs, Customer SKU mapping, Price agreements.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Flow steps, validation rules, exception queue design, KPI list."
+    },
+    {
+      "id": "CS-01",
+      "department": "Customer & Consumer Service",
+      "title": "AI Chatbot for Distributors & Retailers",
+      "priority": "P1 - Quick win",
+      "prompt": "ROLE: You are a customer-service bot designer for FMCG distributors.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Sales office flooded with calls on order status, schemes, ledger balance.\n\nTASK: Design intents, answer sources, guardrails and escalation rules for a distributor/retailer chatbot.\n\nINPUT DATA AVAILABLE: Orders, Ledgers, Schemes, FAQs.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Intent list, data source per intent, sample conversations, guardrails, escalation rules."
+    },
+    {
+      "id": "FN-01",
+      "department": "Finance & Accounts",
+      "title": "Accounts Payable Invoice Automation",
+      "priority": "P1 - Quick win",
+      "prompt": "ROLE: You are an AP automation lead.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Thousands of vendor invoices keyed manually; late-payment penalties.\n\nTASK: Design 3-way match rules, tolerances, exception categories and approval workflow.\n\nINPUT DATA AVAILABLE: Invoices, POs, GRNs, Vendor master.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Match rules, tolerance table, exception codes, workflow diagram in text."
+    },
+    {
+      "id": "FN-02",
+      "department": "Finance & Accounts",
+      "title": "Collections & Credit Risk",
+      "priority": "P1 - Quick win",
+      "prompt": "ROLE: You are a credit control manager.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Distributor overdues rise; credit limits not reviewed.\n\nTASK: Create a distributor credit scoring model and collections cadence with message templates.\n\nINPUT DATA AVAILABLE: AR ledger, Payment history, Sales trend.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Score factors and weights, risk bands, actions per band, reminder templates."
+    },
+    {
+      "id": "FN-03",
+      "department": "Finance & Accounts",
+      "title": "Automated Month-End Close & Margin Analytics",
+      "priority": "P2 - Strategic",
+      "prompt": "ROLE: You are an FP&A and controllership expert.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Close takes 8-10 days; SKU profitability unknown.\n\nTASK: Design a fast-close checklist and SKU x customer profitability model.\n\nINPUT DATA AVAILABLE: GL, Bank statements, Cost centres, Sales.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Close calendar, automation list, allocation drivers, P&L layout."
+    },
+    {
+      "id": "HR-01",
+      "department": "Human Resources",
+      "title": "Frontline Hiring Automation",
+      "priority": "P2 - Strategic",
+      "prompt": "ROLE: You are a talent acquisition lead.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: High attrition in salesmen and plant workers; slow hiring.\n\nTASK: Create fair screening criteria and interview questions for FMCG sales representatives.\n\nINPUT DATA AVAILABLE: Job descriptions, Applications.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Criteria table, 10 interview questions, scoring rubric, bias safeguards."
+    },
+    {
+      "id": "HR-02",
+      "department": "Human Resources",
+      "title": "Sales Incentive Calculation",
+      "priority": "P1 - Quick win",
+      "prompt": "ROLE: You are a sales compensation analyst.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Incentives computed in Excel; disputes and delays every month.\n\nTASK: Convert this incentive scheme into precise rules and a calculation example.\n\nINPUT DATA AVAILABLE: Targets, Achievement, Scheme rules.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Rule table, formula, worked example, statement layout."
+    },
+    {
+      "id": "RC-01",
+      "department": "Regulatory, Compliance & Sustainability",
+      "title": "Label & Artwork Compliance Check",
+      "priority": "P1 - Quick win",
+      "prompt": "ROLE: You are a food regulatory affairs specialist.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Artwork errors (FSSAI/legal metrology/allergen) cause recalls and fines.\n\nTASK: Check this label text against the mandatory labelling checklist and the product spec; list every gap.\n\nINPUT DATA AVAILABLE: Artwork files, Product specs, Regulatory checklist.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Checklist table (item, required, found, pass/fail), gap list, suggested corrections."
+    },
+    {
+      "id": "RC-02",
+      "department": "Regulatory, Compliance & Sustainability",
+      "title": "Tax & Statutory Filing Automation",
+      "priority": "P1 - Quick win",
+      "prompt": "ROLE: You are an indirect tax manager.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: GST/e-way bill/TDS reconciliation is manual and error-prone.\n\nTASK: Design reconciliation logic between tax-portal data and purchase register.\n\nINPUT DATA AVAILABLE: Tax portal data, Purchase register.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Matching keys, mismatch categories, vendor email template, monthly report."
+    },
+    {
+      "id": "RC-03",
+      "department": "Regulatory, Compliance & Sustainability",
+      "title": "EPR & ESG Data Automation",
+      "priority": "P2 - Strategic",
+      "prompt": "ROLE: You are an ESG reporting manager.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Plastic EPR, energy, water and emissions data collected by email from sites.\n\nTASK: Define the ESG and EPR data model, calculation methods and report outline.\n\nINPUT DATA AVAILABLE: Packaging BOM, Sales, Meter readings, Fuel bills.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Data fields, formulas, report outline, data owner list."
+    },
+    {
+      "id": "IT-01",
+      "department": "IT, Data & AI Platform",
+      "title": "Unified Data Platform",
+      "priority": "P2 - Strategic",
+      "prompt": "ROLE: You are an FMCG data architect.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Data scattered in ERP, DMS, Excel and vendor tools; no single truth.\n\nTASK: Design the target data platform: sources, layers, core data model (sales, stock, outlet, SKU), and governance.\n\nINPUT DATA AVAILABLE: All source systems.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Architecture layers, entity list, pipeline schedule, governance roles."
+    },
+    {
+      "id": "IT-02",
+      "department": "IT, Data & AI Platform",
+      "title": "Master Data Governance",
+      "priority": "P1 - Quick win",
+      "prompt": "ROLE: You are a master data governance lead.\n\nCONTEXT: Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa\nProblem today: Duplicate outlets, wrong SKU attributes, inconsistent hierarchies.\n\nTASK: Write data quality rules and duplicate-detection logic for outlet and SKU masters.\n\nINPUT DATA AVAILABLE: Customer, SKU, vendor masters.\n\nCONSTRAINTS: Be specific to FMCG in India; state assumptions; flag data gaps; keep human approval for financial or customer-facing actions; comply with local tax, labelling and data-privacy law.\n\nOUTPUT FORMAT: Rule list, matching logic, workflow, DQ dashboard metrics."
+    }
+  ],
+  "master_prompts": {
+    "Automation discovery workshop": "You are an FMCG digital transformation consultant. For Acme Consumer Products (Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa), run an automation discovery: list the top 30 repetitive processes across all departments, estimate hours spent per month, error rate, and automation potential (RPA / AI / optimisation / IoT). Output a ranked table with value, feasibility, and suggested tool.",
+    "Business case / ROI": "You are an FMCG CFO advisor. Build a 3-year business case for the automation programme at Acme Consumer Products (Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa). Include investment (software, hardware, people), savings by use case, payback, NPV at 12%, risks and sensitivity. State every assumption.",
+    "Board presentation": "You are a strategy consultant. Write a 10-slide board presentation outline for Acme Consumer Products explaining the automation vision, roadmap, investment, expected KPIs and governance. One headline and 3 bullets per slide.",
+    "Process documentation (SOP)": "You are a process excellence lead. Write an SOP for the automated process '<PROCESS NAME>' at Acme Consumer Products: purpose, scope, roles (RACI), step-by-step flow, system steps vs. human steps, exceptions, controls, KPIs.",
+    "Vendor / tool selection": "You are an IT procurement advisor. Create an RFP evaluation matrix for selecting a <TOOL TYPE> for Acme Consumer Products (Company: Acme Consumer Products | Region: India | Categories: packaged foods, beverages, personal care, home care | Annual revenue: INR 500 Cr | ERP: SAP S/4HANA | Plants: 3 | Warehouses: 12 | Active SKUs: 650 | Distributors: 300 | Retail outlets: 80000 | Channels: General Trade, Modern Trade, E-commerce, Quick Commerce, HoReCa): functional, technical, commercial and support criteria with weights.",
+    "Change management": "You are an organisational change expert. Create a change management and training plan for field sales and plant teams at Acme Consumer Products adopting new automation tools; include communication calendar, champions network and adoption KPIs."
+  }
+}
